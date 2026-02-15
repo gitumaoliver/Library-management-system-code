@@ -1,0 +1,55 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Person {
+protected:
+    string name;
+public:
+    void setName(string n) {
+        name = n;
+    }
+    string getName() {
+        return name;
+    }
+};
+
+class LibraryMember : public Person {
+private:
+    int memberID;
+    int booksBorrowed;
+public:
+    LibraryMember(int id, int books) {
+        memberID = id;
+        booksBorrowed = books;
+    }
+    
+    int getMemberID() {
+        return memberID;
+    }
+
+    void setBooksBorrowed(int books) {
+        booksBorrowed = books;
+    }
+
+    int getBooksBorrowed() {
+        return booksBorrowed;
+    }
+};
+
+class PremiumMember : public LibraryMember {
+private:
+    double membershipFee;
+public:
+    PremiumMember(int id, int books, double fee) : LibraryMember(id, books) {
+        membershipFee = fee;
+    }
+
+    void setMembershipFee(double fee) {
+        membershipFee = fee;
+    }
+
+    double getMembershipFee() {
+        return membershipFee;
+    }
+};
